@@ -1,12 +1,36 @@
 # EMA Quant Research
 
-**An empirical study of Exponential Moving Average (EMA) behaviour across ~500 NSE-listed stocks using statistical analysis, event studies and out-of-sample validation.**
+**A quantitative event-study investigation of Exponential Moving Average (EMA) behaviour across ~500 NSE stocks, examining trend structure, price-to-EMA relationships, pullback dynamics, extension behaviour and out-of-sample statistical persistence.**
 
-This project investigates whether EMA-based price conditions contain persistent information about subsequent stock performance. It examines price-to-EMA distance, trend structure, EMA slope, pullbacks, reclaim behaviour, extensions, crossovers and multi-timeframe relationships across daily and weekly data.
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TusharQLab/ema-quant-research/blob/main/Ema_Research.ipynb)
+![Python](https://img.shields.io/badge/Python-Quantitative%20Research-blue)
+![Market](https://img.shields.io/badge/Market-NSE%20India-orange)
+![Analysis](https://img.shields.io/badge/Analysis-Event%20Study-green)
+![Validation](https://img.shields.io/badge/Validation-Out%20of%20Sample-purple)
 
-Rather than assuming that conventional technical-analysis signals work, the objective was to test their historical behaviour, measure the strength and consistency of observed relationships, and evaluate whether findings survive out-of-sample validation.
+---
 
-**Research report:** [Read the full research report (PDF)](report/EMA_Research_Report.pdf) · [View HTML report](report/EMA_Research_Report.html)
+## Overview
+
+**EMA Quant Research** is an empirical quantitative research project designed to investigate how price behaves around Exponential Moving Averages across approximately 500 NSE-listed stocks.
+
+The study evaluates whether EMA-related conditions contain measurable information about subsequent stock performance, rather than assuming that conventional technical-analysis patterns provide reliable trading signals.
+
+The research covers daily and weekly market data, examining multiple dimensions of EMA behaviour:
+
+- Price distance from medium- and long-term EMAs.
+- EMA slope, alignment and separation.
+- Consecutive closes above and below EMAs.
+- Pullback depth and EMA reclaim probabilities.
+- Trend persistence and extension behaviour.
+- EMA support, touches and breakdown events.
+- Golden crosses, death crosses and retests.
+- Daily and weekly trend relationships.
+- Machine-learning-based predictive experiments.
+
+The objective is to distinguish historically persistent relationships from patterns that weaken or fail when evaluated on unseen data.
+
+**Research report:** [Full PDF Report](report/EMA_Research_Report.pdf) | [HTML Report](report/EMA_Research_Report.html)
 
 **Research notebook:** [Ema_Research.ipynb](Ema_Research.ipynb)
 
@@ -14,64 +38,74 @@ Rather than assuming that conventional technical-analysis signals work, the obje
 
 ## Key Research Findings
 
-The strongest finding was not an EMA crossover. It was the persistent association between price weakness below medium- and long-term EMAs and subsequent relative underperformance.
+The most important discovery was not an EMA crossover.
 
-| Research area | Key finding |
-|---|---|
-| EMA distance | 114 of 136 Grade A/B EMA-distance bins showed negative excess returns in the TEST period |
-| Daily EMA50 | Price between 0% and 10% below EMA50 showed approximately -0.52 percentage points of 20-session TEST excess return |
-| Weekly EMA20 | Price below the weekly EMA20 showed approximately -0.62 percentage points of 4-week TEST excess return |
-| Pullback depth | Shallow daily EMA20 breakdowns had a 67.7% probability of reclaiming the EMA within five sessions, versus 48.7% for the 2–5% breakdown category |
-| Trend structure | Negative EMA slopes and persistent closes below medium-term EMAs were consistently associated with weaker relative performance |
-| Trend extensions | The probability of an up-leg ending within the reached distance bin increased to 65.6% for daily EMA50 extensions of 20–30% |
-| EMA crossovers | Most crossover findings were weak or unstable out of sample |
-| Machine learning | More complex models did not demonstrate consistent improvement over simpler models |
+The strongest and most repeatable relationship was the association between price weakness below medium- and long-term EMAs and subsequent relative underperformance.
 
-*Important: Excess returns represent relative performance against a reference population, not the absolute return of a stock or a simulated trade. EMA reclaim probabilities are not trading win rates. These findings establish historical associations, not a profitable trading strategy.*
+### Research summary
 
-### What can you practically do with these findings?
+| Research category | Key observation | Evidence |
+|---|---|---|
+| EMA Distance | Price below medium- and long-term EMAs was associated with weaker subsequent relative returns | Grade A |
+| EMA Slope | Negative EMA slopes consistently showed weaker relative performance | Grade A |
+| Pullback Depth | Shallow breakdowns had higher EMA reclaim probabilities than deeper breakdowns | Grade A |
+| Trend Extension | Greater EMA extensions were associated with higher conditional up-leg termination probabilities | Grade A |
+| Trend Persistence | Persistent positive EMA structure showed positive out-of-sample associations | Grade B |
+| EMA Support | Selected EMA touch and breakdown-history conditions showed positive associations | Grade A |
+| EMA Crossovers | Most crossover findings were weak or unstable out of sample | Mostly C |
+| Daily + Weekly Agreement | Limited independent predictive improvement demonstrated | Mostly C |
+| Machine Learning | Greater model complexity did not produce consistent out-of-sample improvements | Exploratory |
 
-The research suggests several practical applications that can be converted into stock-screening conditions, watchlists and further trading experiments.
+*Grades reflect the research report's evidence classifications. They do not represent guaranteed trading reliability.*
 
-**1. Identify stocks with deteriorating trends**
+### 1. EMA Distance & Relative Performance
 
-Rather than looking only for death crosses, examine the actual relationship between price and longer-term EMAs.
+The research examined fixed-width, decile and ATR-normalised price-distance conditions across multiple EMA periods.
 
-A practical screening approach:
+One of the strongest results was the consistency of negative excess returns when stocks traded below medium- and long-term EMAs.
 
-- Calculate daily EMA50, EMA100 and EMA200.
-- Calculate the percentage distance between closing price and each EMA.
-- Identify stocks trading below EMA100 or EMA200.
-- Check whether EMA50 and EMA100 slopes are negative.
-- Flag stocks with multiple consecutive closes below EMA50.
+- 114 of 136 Grade A/B EMA-distance bins showed negative TEST excess returns.
+- The negative relationship appeared across IS, VAL and TEST.
+- It remained visible in analysis using first observations of pullback episodes.
 
-**How to use it:** Build a daily watchlist of stocks showing structural weakness. For a long-only strategy, these conditions can be tested as exclusion filters instead of automatically shorting the stocks.
+**Selected out-of-sample results (2021 onward):**
 
-The daily EMA100 distance condition between approximately -8% and -2% is particularly worth investigating.
+| EMA condition | TEST sample | TEST excess return |
+|---|---:|---:|
+| Daily EMA200, approximately -11.58% to -5.66% | 63,779 | -1.115 pp |
+| Daily EMA150, -8% to -5% | 43,450 | -1.099 pp |
+| Daily EMA100, -5% to -2% | 65,066 | -0.950 pp |
+| Weekly EMA40, -10% to -4% | 15,973 | -1.143 pp |
+| Weekly EMA50, -10% to -4% | 14,226 | -1.105 pp |
 
-**2. Find shallow pullbacks instead of chasing breakouts**
+**Practical application:** Calculate the percentage distance between closing price and EMA50, EMA100, EMA150 and EMA200. Use these values to identify structurally weak stocks and investigate whether excluding them improves long-only stock selection.
 
-The EMA20 reclaim experiment provides a practical way to classify pullbacks.
+### 2. Pullback Depth & EMA Reclaim Behaviour
 
-A research-based screening workflow:
+The study examined the probability of price reclaiming an EMA within five trading sessions following its first close below that EMA during an uptrend.
 
-1. Identify stocks with a reasonably healthy underlying EMA50/100 structure.
-2. Detect the first daily close below EMA20.
-3. Calculate how far the closing price is below EMA20.
-4. Separate shallow pullbacks (0–2%) from deeper breakdowns.
-5. Monitor whether price closes back above EMA20 within five sessions.
+**Daily EMA20 — TEST period:**
 
-**What the research found:** The shallow EMA20 breakdown category had a 67.7% five-session reclaim probability in TEST, compared with 48.7% for the 2–5% breakdown category.
+| Breakdown depth | Reclaim probability | Median reclaim time |
+|---|---:|---:|
+| 0% to -2% | 67.7% | 2 days |
+| -2% to -5% | 48.7% | 5 days |
 
-**How to use it:** Add shallow pullback stocks to a watchlist, wait for a confirmed EMA20 reclaim, and investigate a next-session-open entry. Test the complete entry, stop-loss and exit rules independently before treating it as a trading system.
+The probability of reclaiming the EMA deteriorated as breakdown depth increased.
 
-**3. Avoid chasing excessively extended stocks**
+**Practical application:** Build a shallow-pullback watchlist by identifying stocks that close 0–2% below EMA20 after an established uptrend. Monitor whether they reclaim EMA20 within five sessions.
 
-A stock trading substantially above its EMA is not necessarily a good fresh entry.
+A potential next experiment is to evaluate next-open entries after a confirmed reclaim, with independently tested stop-loss and exit rules.
 
-For daily EMA50, the research reported the following conditional up-leg termination probabilities:
+*Reclaim probability is not the probability of a profitable trade.*
 
-| Distance above EMA50 | TEST probability |
+### 3. EMA Extension & Trend Exhaustion
+
+The research investigated the relationship between price extension above an EMA and the probability of an ongoing upward leg ending within the reached distance bin.
+
+**Daily EMA50 — TEST period:**
+
+| Distance above EMA50 | Conditional up-leg termination probability |
 |---|---:|
 | 0–2% | 9.0% |
 | 2–5% | 18.9% |
@@ -81,309 +115,223 @@ For daily EMA50, the research reported the following conditional up-leg terminat
 | 15–20% | 42.6% |
 | 20–30% | 65.6% |
 
-**How to use it:** Add EMA-distance columns to a momentum scanner. Separate stocks that are near their EMA from those that are already substantially extended.
+The broad relationship indicates that greater extensions were increasingly associated with the end of an upward leg.
 
-This can help identify stocks where waiting for consolidation or a pullback may be preferable to chasing an entry.
+**Practical application:** Add EMA-distance classifications to a momentum scanner. Distinguish stocks trading near their EMA from substantially extended stocks.
 
-These probabilities describe where an up-leg ended, conditional on reaching a distance bin. They do not predict an immediate reversal.
+Use this as an entry-timing and risk-monitoring variable rather than an automatic reversal or short signal.
 
-**4. Track trend quality, not just EMA crossovers**
+### 4. EMA Slope & Trend Structure
 
-A more informative trend-monitoring dashboard can include:
+Negative EMA slopes were consistently associated with weaker subsequent relative performance.
 
-- Price above or below EMA50, EMA100 and EMA200.
-- EMA20, EMA50 and EMA100 slopes.
-- EMA20/50 and EMA50/100 separation.
-- Consecutive closes above or below each EMA.
-- ADX as a separate measure of trend strength.
-- Stock performance relative to NIFTY50.
+Selected TEST results:
 
-**How to use it:** Rank stocks by trend structure and identify those where price, EMA alignment and slope are deteriorating together.
+| Timeframe | EMA condition | TEST excess |
+|---|---|---:|
+| Daily | Negative EMA100 slope bin | -0.966 pp |
+| Daily | Negative EMA20 slope bin | -0.924 pp |
+| Daily | Negative EMA50 slope bin | -0.907 pp |
+| Weekly | Negative EMA10 slope bin | -0.936 pp |
+| Weekly | Negative EMA50 slope bin | -0.920 pp |
 
-The report's results suggest that these features deserve more attention than standalone crossover signals.
+The research also found negative associations for persistent closes below selected medium-term EMAs.
 
-**5. Investigate potential trend continuation opportunities**
+**Practical application:** Track EMA direction, EMA alignment and consecutive closes above or below important averages. These features can form a trend-quality classification system instead of relying exclusively on crossover events.
 
-The study also identified positive out-of-sample associations for persistent trends:
+### 5. Trend Persistence & Continuation
 
-- 31–61 consecutive daily closes above EMA20: +1.119 pp TEST excess.
-- 61–101 consecutive closes above EMA20: +1.991 pp TEST excess.
-- Persistent positive EMA20 slope: +1.138 pp TEST excess.
+Some positive out-of-sample relationships appeared when an upward EMA structure persisted across multiple sessions.
 
-These are Grade B findings.
-
-**How to use it:** Build a trend-persistence watchlist that identifies stocks maintaining positive EMA structure over multiple sessions. Investigate whether the conditions combine effectively with pullback entries rather than buying simply because a stock has been rising for a long time.
-
----
-
-## Practical Implementation: Turning Research into a Stock Scanner
-
-One way to use this research is to convert the tested variables into a daily stock scanner.
-
-The following is a proposed implementation workflow based on the research findings. It is not a separately validated strategy.
-
-### Step 1: Calculate the important EMA features
-
-For every stock, calculate:
-
-| Feature | Calculation or classification |
-|---|---|
-| EMA20 distance | (Close / EMA20 - 1) × 100 |
-| EMA50 distance | (Close / EMA50 - 1) × 100 |
-| EMA100 distance | (Close / EMA100 - 1) × 100 |
-| EMA200 distance | (Close / EMA200 - 1) × 100 |
-| EMA slope | Percentage change in EMA over a specified lookback |
-| EMA alignment | Bullish or bearish arrangement of selected EMAs |
-| Consecutive closes | Number of sessions above or below an EMA |
-| Pullback depth | Percentage decline below EMA after first breakdown |
-| Reclaim status | Whether price closed back above the EMA |
-| ATR-normalised distance | EMA distance expressed in ATR units |
-
-Use the same EMA calculation, lookbacks and event definitions as the original research when reproducing its results.
-
-### Step 2: Create three practical scanner categories
-
-**A. Trend deterioration watchlist**
-
-Find stocks where:
-
-- Close is below EMA100.
-- EMA100 slope is negative.
-- EMA50 slope is negative.
-- Price has repeatedly closed below EMA50.
-- Weekly EMA structure is also recorded.
-
-Purpose: Identify structurally weak stocks and avoid assuming every decline is a buying opportunity.
-
-**B. Shallow pullback watchlist**
-
-Find stocks where:
-
-- Underlying EMA50/100 structure is healthy.
-- The first close below EMA20 has occurred.
-- Breakdown depth is between 0% and -2%.
-- Price has not yet reclaimed EMA20.
-
-Monitor these stocks for a recovery close above EMA20.
-
-Purpose: Identify potential pullback-recovery candidates without entering simply because price touches an EMA.
-
-**C. Trend continuation watchlist**
-
-Find stocks where:
-
-- EMA20 and longer-term EMA structure are rising.
-- Price is maintaining its position above important EMAs.
-- EMA slope is positive.
-- The trend has persisted across multiple sessions.
-- EMA extension is monitored to avoid unnecessarily chasing an extended move.
-
-Purpose: Identify persistent trends and investigate continuation entries after suitable consolidations.
-
-### Step 3: Add confirmation variables
-
-The report identifies several useful variables that deserve further testing:
-
-- ADX for trend strength.
-- Relative strength versus NIFTY50.
-- Relative volume compared with the 20-session average.
-- ATR for volatility-normalised pullback depth.
-- NIFTY50 market regime.
-- Sector-relative performance.
-
-These additional variables were not all validated as independent trading edges in the original report. Treat them as separate filters and compare their incremental contribution.
-
-### Step 4: Validate the complete trading rules
-
-For any candidate setup, define:
-
-1. Exact stock-selection conditions.
-2. Exact signal candle.
-3. Entry at the next session's open.
-4. A predefined stop-loss method.
-5. Exit conditions.
-6. Position-sizing rules.
-7. Brokerage, taxes, spread and slippage.
-
-Then evaluate win rate, average win, average loss, expectancy, profit factor, maximum drawdown, CAGR, Sharpe ratio and turnover.
-
-A scanner identifies conditions worth investigating. Only a complete portfolio-level backtest can establish whether those conditions translate into a potentially tradable edge.
-
----
-
-## Research Highlights
-
-### 1. Price-to-EMA distance and relative performance
-
-The study examined fixed-width, decile and ATR-normalised EMA-distance conditions.
-
-The negative relationship between price weakness below medium- and long-term EMAs appeared across IS, VAL and TEST periods. It also survived an analysis using the first observations of pullback episodes to reduce the influence of overlapping events.
-
-Selected TEST findings:
-
-| EMA condition | TEST excess return |
-|---|---:|
-| Daily EMA200, approximately 5.66–11.58% below | -1.115 pp |
-| Daily EMA150, approximately 5–8% below | -1.099 pp |
-| Daily EMA100, 2–5% below | -0.950 pp |
-| Weekly EMA40, 4–10% below | -1.143 pp |
-| Weekly EMA50, 4–10% below | -1.105 pp |
-
-These results suggest that medium- and long-term EMA distance can provide useful information for evaluating trend quality and identifying structurally weak stocks.
-
-### 2. Pullback depth and EMA reclaim behaviour
-
-The research examined the probability of reclaiming an EMA within five trading sessions after the first close below it during an uptrend.
-
-For daily EMA20:
-
-| Breakdown depth | TEST reclaim probability | Median reclaim time |
+| Condition | TEST sample | TEST excess |
 |---|---:|---:|
-| 0% to -2% | 67.7% | 2 days |
-| -2% to -5% | 48.7% | 5 days |
+| 31–61 consecutive closes above EMA20 | 29,537 | +1.119 pp |
+| 61–101 consecutive closes above EMA20 | 3,707 | +1.991 pp |
+| Persistent positive EMA20 slope | 47,434 | +1.138 pp |
 
-The recovery probability deteriorated as breakdown depth increased.
+These were Grade B findings.
 
-This provides a foundation for investigating shallow-pullback and EMA-reclaim entry hypotheses, although reclaiming an EMA does not necessarily produce a profitable trade.
+**Practical application:** Identify stocks maintaining positive EMA structure over multiple sessions and investigate whether pullbacks within those established trends offer better entry conditions than simply buying a fresh crossover.
 
-### 3. Trend extension and exhaustion
+### 6. EMA Crossovers & Multi-Timeframe Analysis
 
-The research examined how the maximum extension above an EMA related to the termination of an upward price leg.
+Despite their widespread use, most standalone crossover conditions did not produce strong and stable out-of-sample results.
 
-For daily EMA50, the reported probability of the up-leg ending within the reached distance bin increased from 9.0% in the 0–2% bin to 65.6% in the 20–30% bin.
+The daily EMA20/50 death cross recorded:
 
-This is conditional on the price reaching the relevant distance threshold. It is not the probability of an immediate market reversal.
+- TEST observations: 5,806.
+- TEST excess: -0.565 pp.
+- p-value: 0.050.
+- Grade: A, borderline.
 
-The research also examined price correction versus EMA catch-up, showing that an extended price structure does not necessarily require a substantial price decline to converge toward its EMA.
+Most other crossover conditions showed weaker or unstable findings.
 
-### 4. Trend structure versus conventional crossovers
+The research also did not establish meaningful independent out-of-sample improvement from automatically combining daily and weekly EMA confirmation.
 
-Negative EMA slopes, EMA separation, trend persistence and consecutive closes below EMAs provided more consistent evidence than most standalone crossover conditions.
-
-The daily EMA20/50 death cross showed a borderline negative TEST excess of -0.565 pp (p = 0.050), while most other crossover findings were weaker or unstable.
-
-The results support investigating EMA distance, slope, alignment and persistence rather than relying exclusively on crossover signals.
-
-### 5. Machine learning and feature importance
-
-The study evaluated linear ridge regression, ridge models with interactions and gradient boosting.
-
-Out-of-sample results did not show a consistent advantage from adding model complexity.
-
-Important features identified included:
-
-- EMA stacking and alignment
-- ADX
-- EMA spread
-- EMA50 slope and slower EMA slopes
-- Relative-strength slope
-- Market regime
-
-The predictive information was modest, with reported test rank ICs generally in the low 0.02–0.08 range. Model-level hit rates should not be confused with actual trading win rates.
+**Practical application:** Prioritise distance, slope, alignment and persistence as research features. Use weekly EMA conditions as separate context variables rather than assuming that daily/weekly agreement necessarily improves every trading setup.
 
 ---
 
-## Research Design & Methodology
+## Key Practical Applications
 
-The research followed a chronological validation framework to reduce look-ahead and selection bias.
+The results can be translated into several research-screening workflows.
 
-### Data and universe
+These are proposed implementations based on the historical findings, not independently validated trading strategies.
+
+### 1. Trend Deterioration Scanner
+
+**Objective:** Identify stocks exhibiting deteriorating medium- and long-term price structure.
+
+Suggested screening variables:
+
+- Closing price relative to EMA50, EMA100 and EMA200.
+- Percentage distance below each EMA.
+- Daily EMA50 and EMA100 slope.
+- Consecutive closes below EMA50.
+- Weekly EMA10/20 structure.
+
+**Potential use:** Create a daily watchlist of structurally weak stocks and investigate these conditions as long-side exclusion filters.
+
+### 2. Shallow EMA20 Pullback Scanner
+
+**Objective:** Identify potential recovery setups within established upward trends.
+
+Suggested workflow:
+
+1. Identify stocks with healthy EMA50/100 structure.
+2. Detect the first daily close below EMA20.
+3. Calculate breakdown depth.
+4. Classify shallow and deep pullbacks.
+5. Monitor EMA reclaim within five sessions.
+6. Evaluate next-session-open entry after confirmation.
+
+**Potential use:** Investigate whether shallow pullback and reclaim behaviour can generate positive portfolio expectancy when combined with appropriate risk management.
+
+### 3. EMA Extension Monitor
+
+**Objective:** Identify stocks that may be extended relative to their medium-term trend.
+
+Suggested variables:
+
+- Daily EMA20 distance.
+- Daily EMA50 distance.
+- Weekly EMA10/20 distance.
+- ATR-normalised EMA distance.
+- Distance classification by percentage range.
+
+**Potential use:** Identify potentially late entries and investigate whether waiting for consolidation or EMA catch-up improves entry quality.
+
+### 4. Trend Quality Dashboard
+
+**Objective:** Evaluate the broader structure of each stock.
+
+Suggested variables:
+
+| Feature | Purpose |
+|---|---|
+| EMA20/50/100/200 | Price and trend alignment |
+| EMA slopes | Direction of underlying trend |
+| EMA separation | Distance between trend averages |
+| Consecutive closes | Trend persistence |
+| ADX | Independent trend-strength measurement |
+| Relative strength | Stock performance against NIFTY50 |
+| ATR | Volatility and normalised distance |
+| Market regime | Broader market context |
+
+This framework can be extended with sector-relative strength and volume analysis in future experiments.
+
+---
+
+## Research Methodology
+
+The project follows a chronological event-study framework to evaluate EMA relationships without relying solely on in-sample performance.
+
+### 1. Market Data Collection
 
 - Approximately 500 NSE-listed stocks.
-- Daily and weekly OHLCV observations.
-- Historical price data downloaded through Yahoo Finance using `yfinance`.
-- Weekly data constructed from daily observations.
-- Raw market data is not stored in this repository.
+- Historical daily OHLCV data.
+- Weekly observations constructed from daily data.
+- Yahoo Finance market data using `yfinance`.
+- Split-adjusted price data.
+- Raw market data is not included in the repository.
 
-### Chronological data splits
+### 2. Chronological Validation
 
-| Dataset | Period | Purpose |
+The research uses three separate chronological periods:
+
+| Dataset | Period | Research purpose |
 |---|---|---|
 | IS | 2007–2016 | Initial research and threshold selection |
 | VAL | 2017–2020 | Validation |
 | TEST | 2021 onward | Out-of-sample evaluation |
 
-Research thresholds were fixed using IS rather than optimised on the final TEST period.
+Thresholds were fixed using IS rather than tuned on the hidden TEST period.
 
-### Event-study methodology
+### 3. Event Construction
 
 - Signals evaluated at completed candle closes.
 - Entries referenced to the next session's open.
 - No look-ahead in event timing.
-- Daily and weekly EMA feature engineering.
-- Overlapping event observations explicitly considered.
-- First-event and episode-start robustness checks.
+- Daily and weekly feature construction.
+- Overlapping events explicitly considered.
+- Episode-start robustness evaluation.
 
-### Statistical validation
+### 4. Statistical Inference
 
 The analysis incorporated:
 
-- Stock- and quarter-clustered bootstrap procedures.
-- Newey-West standard errors.
-- Benjamini-Hochberg false discovery rate correction.
-- Walk-forward sign-persistence analysis.
-- Confidence intervals and p-values.
-- Cost-sensitivity analysis.
-- Robustness checks across historical periods and market conditions.
-
-These procedures help assess the strength and stability of observed relationships, but do not eliminate every source of bias or multiple-testing risk.
+| Method | Purpose |
+|---|---|
+| Clustered bootstrap | Account for stock and quarter clustering |
+| Newey-West errors | Adjust inference for serial correlation and heteroskedasticity |
+| Benjamini-Hochberg FDR | Control false discovery rates within individual studies |
+| Confidence intervals | Quantify uncertainty around estimated effects |
+| p-values | Evaluate evidence against zero-effect hypotheses |
+| Walk-forward analysis | Examine persistence across historical periods |
+| Cost sensitivity | Evaluate selected findings under hypothetical transaction costs |
 
 ---
 
 ## Experimental Coverage
 
-The research investigated multiple families of EMA-related conditions.
+The research examined multiple EMA-related hypotheses and feature families.
 
 | Experiment | Research focus |
 |---|---|
-| EMA distance | Percentage and ATR-normalised price distance from EMAs |
-| EMA slope | Direction and magnitude of EMA slope |
-| EMA stacking | Bullish and bearish EMA alignment |
-| EMA spread | Separation between short- and long-term EMAs |
-| Consecutive closes | Persistence of price above or below an EMA |
-| Pullback events | First close below EMA and breakdown depth |
-| EMA reclaim | Recovery probability and time to reclaim |
-| EMA support | Touch history and breakdown frequency |
-| Trend persistence | Consecutive closes and slope persistence |
-| Extension analysis | Maximum distance above EMA and up-leg exhaustion |
+| EMA Distance | Price distance from daily and weekly EMAs |
+| EMA Slope | Trend direction and slope magnitude |
+| EMA Stacking | Bullish and bearish EMA arrangements |
+| EMA Spread | Separation between short- and long-term EMAs |
+| Consecutive Closes | Persistence above and below EMAs |
+| Pullback Events | First close below EMA and breakdown depth |
+| EMA Reclaim | Recovery probability and reclaim time |
+| EMA Support | EMA touch history and breakdown frequency |
+| Trend Persistence | Duration of trend and slope persistence |
+| Extension Analysis | Price extension and up-leg termination |
 | Crossovers | Golden crosses, death crosses and retests |
-| Multi-timeframe analysis | Daily and weekly EMA combinations |
-| Opening gaps | Gap magnitude and distance from previous EMA |
-| Machine learning | Ridge regression, interaction models and gradient boosting |
-| Exceptional rallies | Characteristics of stocks in the top 1% of 60-session forward returns |
-| Cost sensitivity | Hypothetical transaction-cost scenarios |
+| Multi-Timeframe | Daily and weekly EMA combinations |
+| Opening Gaps | Gap magnitude and distance from previous EMA |
+| Machine Learning | Ridge regression, interaction models and gradient boosting |
+| Exceptional Rallies | Characteristics of the top 1% of 60-session forward returns |
+| Cost Sensitivity | Hypothetical transaction-cost scenarios |
 
 ---
 
-## Research Implications & Future Experiments
+## Output & Research Report
 
-The findings suggest several directions for further investigation. These are research hypotheses, not validated trading systems.
+The project contains the complete research notebook and final reports.
 
-**1. EMA pullback and reclaim**
+| File | Description |
+|---|---|
+| `Ema_Research.ipynb` | Main research notebook containing the analytical workflow |
+| `EMA_Research_Report.pdf` | Complete 20-page research report |
+| `EMA_Research_Report.html` | HTML version of the research report |
 
-Investigate shallow EMA20 pullbacks followed by a confirmed reclaim, conditional on healthy EMA50/100 structure.
+The report presents the research findings, statistical results, experiment comparisons, out-of-sample evaluation, robustness analysis and limitations.
 
-**2. EMA weakness filtering**
+**[Open PDF Research Report](report/EMA_Research_Report.pdf)**
 
-Evaluate daily EMA100/150 distance, negative EMA slopes and persistent closes below EMAs as filters for long-only stock selection.
-
-**3. EMA and relative strength**
-
-Test whether pullback-reclaim behaviour improves when a stock is outperforming NIFTY50 and its sector.
-
-**4. EMA and relative volume**
-
-Investigate whether volume participation during breakdown and reclaim events provides independent information.
-
-**5. EMA, ADX and market regime**
-
-Compare EMA behaviour across trending, sideways, high-volatility and low-volatility market conditions.
-
-**6. EMA extension and trade management**
-
-Test whether entry restrictions and exit rules based on EMA distance improve portfolio-level outcomes.
-
-The next stage is to move beyond individual event associations and evaluate complete portfolio strategies with realistic execution assumptions.
+**[Open HTML Research Report](report/EMA_Research_Report.html)**
 
 ---
 
@@ -404,89 +352,179 @@ ema-quant-research/
     └── EMA_Research_Report.html
 ```
 
-## Running the Research
+---
 
-The primary research workflow is contained in the Jupyter notebook.
+## Getting Started
 
-**Option 1 — Google Colab**
+There are two ways to explore and run the research notebook.
 
-1. Open `Ema_Research.ipynb` in GitHub.
-2. Select Open in Colab.
-3. Install the project dependencies.
-4. Execute the notebook cells in their intended order.
+### Option 1: Google Colab (Recommended)
 
-**Option 2 — Local environment**
+No local Python installation is required.
 
-Clone the repository:
+**Step 1. Open the notebook**
+
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TusharQLab/ema-quant-research/blob/main/Ema_Research.ipynb)
+
+**Step 2. Install dependencies**
+
+Execute the notebook's dependency installation instructions, or install the packages listed in `requirements.txt`.
+
+**Step 3. Execute the notebook**
+
+Run the notebook cells in their intended order.
+
+**Step 4. Review the results**
+
+Explore the calculated EMA features, experimental outputs, statistical evaluations and generated research results.
+
+### Option 2: Run Locally
+
+**Prerequisites**
+
+- Python environment.
+- Internet connection for historical data retrieval.
+- Jupyter Notebook.
+
+**Step 1. Clone the repository**
 
 ```bash
 git clone https://github.com/TusharQLab/ema-quant-research.git
+```
+
+**Step 2. Navigate to the project**
+
+```bash
 cd ema-quant-research
 ```
 
-Create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Install dependencies:
+**Step 3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Launch Jupyter:
+**Step 4. Launch Jupyter Notebook**
 
 ```bash
-jupyter notebook Ema_Research.ipynb
+jupyter notebook
 ```
 
-Market data is downloaded through the notebook. Results may vary with data availability, vendor revisions and the date the notebook is executed.
+**Step 5. Open the research notebook**
+
+```text
+Ema_Research.ipynb
+```
+
+Execute the notebook cells in their intended order.
+
+*Note: Historical market data is downloaded through Yahoo Finance. Data availability and vendor revisions may affect the results when the notebook is executed again.*
 
 ---
 
 ## Limitations & Research Considerations
 
-The results should be interpreted in the context of the following limitations:
+The findings should be interpreted in light of the following limitations.
 
-- **Survivorship bias:** The historical universe uses current supplied constituents rather than complete point-in-time historical constituents.
-- **Dividend adjustment:** Prices are split-adjusted but not dividend-adjusted total returns.
-- **Sector information:** Historical sector classification and sector-relative strength were not incorporated into this study.
-- **Transaction costs:** Cost sensitivity was evaluated using hypothetical round-trip assumptions of 0%, 0.3% and 0.6%. This is not a complete execution-cost model.
-- **Overlapping observations:** Event observations may overlap, so raw sample counts should not be interpreted as independent trade counts.
-- **Multiple testing:** FDR correction was applied within individual studies, not across the entire research project.
-- **Portfolio validation:** The study does not establish a complete profitable strategy with verified portfolio CAGR, drawdown, Sharpe ratio, expectancy or risk-adjusted net returns.
+### 1. Survivorship Bias
 
-Consequently, statistical significance and historical persistence should not be interpreted as proof of future profitability.
+The historical research universe uses current supplied constituents retrospectively rather than complete point-in-time historical constituents.
+
+This can exclude companies that were delisted or removed from the universe in earlier periods.
+
+### 2. Dividend Adjustment
+
+The research uses split-adjusted prices but does not incorporate dividend-adjusted total returns.
+
+### 3. Sector Information
+
+Historical sector classifications and sector-relative strength were not incorporated into the original analysis.
+
+### 4. Transaction Costs
+
+The research examined hypothetical round-trip cost assumptions of 0%, 0.3% and 0.6%.
+
+This is not a complete execution-cost model. Brokerage, taxes, bid-ask spreads, slippage, market impact and short-selling costs require further evaluation.
+
+### 5. Overlapping Observations
+
+Event observations can overlap. Raw sample counts should not be interpreted as equivalent numbers of independent trades.
+
+### 6. Multiple Testing
+
+Benjamini-Hochberg FDR correction was applied within individual studies, not across the entire research project.
+
+### 7. No Complete Portfolio Validation
+
+The project does not establish a profitable strategy with verified portfolio CAGR, Sharpe ratio, drawdown, profit factor, trade expectancy or risk-adjusted net returns.
+
+Statistical significance and historical persistence do not guarantee future performance.
+
+---
+
+## Future Research Directions
+
+Several extensions could strengthen the research and help evaluate whether the identified relationships translate into implementable trading systems.
+
+| Priority | Research direction | Objective |
+|---|---|---|
+| 1 | EMA20 Pullback + Reclaim | Test complete entry and exit rules |
+| 2 | EMA100/150 Weakness Filter | Evaluate long-side stock-selection improvements |
+| 3 | EMA + Relative Strength | Test market-relative and sector-relative performance |
+| 4 | EMA + Relative Volume | Investigate participation during pullback and recovery |
+| 5 | EMA + ADX + ATR | Study trend strength and volatility-normalised conditions |
+| 6 | Market Regime Analysis | Compare behaviour across trending, sideways and volatile markets |
+| 7 | Weekly EMA Separation | Investigate promising weekly momentum conditions |
+| 8 | EMA Extension Management | Evaluate entry timing and exit improvements |
+| 9 | Portfolio-Level Backtesting | Measure expectancy, CAGR, drawdown and risk-adjusted returns |
+
+The next research stage is to move from historical event associations toward complete portfolio-level validation under realistic trading costs and execution assumptions.
 
 ---
 
 ## Technology Stack
 
-- **Python** — Research and analysis
-- **Pandas & NumPy** — Data processing and numerical computation
-- **DuckDB & Parquet** — Analytical storage and data handling
-- **Statsmodels & SciPy** — Statistical analysis and inference
-- **Scikit-learn** — Machine learning experiments
-- **Matplotlib** — Research visualisation
-- **yfinance** — Historical market data
-- **Google Colab & Jupyter** — Research environment
+| Technology | Purpose |
+|---|---|
+| Python | Research and analytical workflow |
+| Pandas | Data processing and manipulation |
+| NumPy | Numerical computations |
+| DuckDB | Analytical data processing |
+| Parquet / PyArrow | Columnar data storage |
+| Statsmodels | Statistical inference and Newey-West analysis |
+| SciPy | Statistical computations |
+| Scikit-learn | Machine-learning experiments |
+| Matplotlib | Research visualisation |
+| yfinance | Historical market data |
+| Google Colab / Jupyter | Research environment |
 
 ---
 
-## Project Status
+## Contributing
 
-**Completed:** Initial EMA event-study research, statistical analysis, robustness evaluation and final research report.
+Suggestions, discussions, methodological improvements and research extensions are welcome.
 
-**Next stage:** Portfolio-level backtesting, stronger universe construction, sector-relative analysis, realistic transaction-cost modelling and independent validation of candidate trading systems.
+If contributing:
+
+1. Fork the repository.
+2. Create a branch for your changes.
+3. Make your improvements.
+4. Submit a Pull Request describing the changes.
+
+Please preserve the integrity of the research methodology and distinguish newly proposed hypotheses from findings already validated in the original report.
+
+---
 
 ## Author
 
 **Tushar | TusharQLab**
 
-This project was developed as an independent quantitative research exercise, with AI-assisted development. Research design, interpretation and validation decisions were undertaken by the author.
+GitHub: [@TusharQLab](https://github.com/TusharQLab)
+
+This is an independent quantitative research project developed with AI-assisted coding. Research design, statistical evaluation, interpretation and validation decisions were undertaken by the author.
 
 ---
 
-*This repository is intended for educational and quantitative research purposes. Historical statistical relationships are not investment recommendations or evidence of a profitable trading strategy.*
+*Built for empirical market research, systematic analysis and evidence-based investigation of technical-market behaviour.*
+
+**Disclaimer:** This repository is intended for educational and quantitative research purposes only. It does not provide investment recommendations or establish a profitable trading strategy.
