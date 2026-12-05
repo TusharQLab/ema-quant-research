@@ -1,0 +1,12 @@
+yfinance
+pandas
+numpy
+pyarrow
+duckdb
+statsmodels
+scipy
+scikit-learn
+matplotlib
+openpyxl
+markdown
+weasyprint
